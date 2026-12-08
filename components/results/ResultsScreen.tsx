@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { AnalyzeResponse, Answers, Verdict } from "@/lib/types";
 import ContactForm from "./ContactForm";
 import { BRAND } from "@/lib/brand";
+import { SCORE_THRESHOLD } from "@/lib/scoring";
 
 interface Props {
   analyze: AnalyzeResponse;
@@ -390,7 +391,21 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
           <span className="font-serif text-2xl text-white/55">/100</span>
         </div>
 
-        <div className="mt-6 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+        <div className="relative mt-6">
+          {/* Repère du seuil (65) sur la barre */}
+          <span
+            className="absolute -top-1 h-3.5 w-px bg-white/60"
+            style={{ left: `${SCORE_THRESHOLD}%` }}
+            aria-hidden
+          />
+          <span
+            className="absolute -top-5 -translate-x-1/2 text-[10px] text-white/55"
+            style={{ left: `${SCORE_THRESHOLD}%` }}
+            aria-hidden
+          >
+            {SCORE_THRESHOLD}
+          </span>
+        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${score}%` }}
@@ -407,6 +422,7 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
             `}
           />
         </div>
+        </div>
 
         <p className="mt-4 text-sm text-white/70">
           {verdict === "favorable"
@@ -415,6 +431,37 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
             ? "Vous pouvez avancer, quelques optimisations restent possibles."
             : "Le moment actuel suggère la patience."}
         </p>
+
+        {/* Comment lire le score */}
+        <div className="mt-6 pt-5 border-t border-white/10">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-white/65 mb-3">
+            Comment lire votre score
+          </p>
+          <ul className="space-y-2 text-sm">
+            <li
+              className={`flex items-start gap-3 rounded-xl px-3 py-2 ${
+                score >= SCORE_THRESHOLD ? "bg-white/[0.07] text-white" : "text-white/55"
+              }`}
+            >
+              <span className="mt-1.5 shrink-0 w-2 h-2 rounded-full bg-emerald-400" />
+              <span>
+                <strong className="font-semibold">{SCORE_THRESHOLD} et plus</strong> — c&apos;est un
+                bon moment pour vendre.
+              </span>
+            </li>
+            <li
+              className={`flex items-start gap-3 rounded-xl px-3 py-2 ${
+                score < SCORE_THRESHOLD ? "bg-white/[0.07] text-white" : "text-white/55"
+              }`}
+            >
+              <span className="mt-1.5 shrink-0 w-2 h-2 rounded-full bg-amber-400" />
+              <span>
+                <strong className="font-semibold">Moins de {SCORE_THRESHOLD}</strong> — vendre
+                maintenant est plus risqué. Parlez-en avec votre courtier avant de décider.
+              </span>
+            </li>
+          </ul>
+        </div>
       </div>
     </motion.div>
   );

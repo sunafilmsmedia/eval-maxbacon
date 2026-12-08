@@ -6,12 +6,14 @@ function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
-// Nouveaux seuils :
-//  > 65   → favorable      "C'est le moment idéal !"
-//  50-65  → moyen          "Tu es prêt à vendre !"
+// Seuil affiché au client sur la page de résultat (voir SCORE_THRESHOLD) :
+//  >= 65  → favorable      "C'est le moment idéal !"
+//  50-64  → moyen          "Tu es prêt à vendre !"
 //  < 50   → defavorable    "Tu n'es pas prêt encore..."
+export const SCORE_THRESHOLD = 65;
+
 function verdictFor(score: number): Verdict {
-  if (score > 65) return "favorable";
+  if (score >= SCORE_THRESHOLD) return "favorable";
   if (score >= 50) return "moyen";
   return "defavorable";
 }
@@ -83,86 +85,46 @@ export function computeScoring(answers: Answers): ScoringResult {
     // "no_sell" est court-circuité avant le scoring — n'arrive pas ici
   }
 
-  // Situation familiale
-  if (answers.childrenStatus === "partis") {
-    score += 10;
-    factors.push({
-      label: "Nid vide — moment naturel pour vendre",
-      delta: 10,
-      tone: "positive",
-    });
-  } else if (answers.childrenStatus === "partent_3_ans") {
-    score += 6;
-    factors.push({
-      label: "Enfants en transition d'autonomie",
-      delta: 6,
-      tone: "positive",
-    });
-  } else if (answers.childrenStatus === "manque_espace") {
-    score += 8;
-    factors.push({
-      label: "Besoin d'espace supplémentaire identifié",
-      delta: 8,
-      tone: "positive",
-    });
-  } else if (answers.childrenStatus === "encore_maison") {
-    score -= 2;
-    factors.push({
-      label: "Enfants encore à la maison — stabilité prioritaire",
-      delta: -2,
-      tone: "neutral",
-    });
-  }
-
-  if (answers.noChildrenPlan === "oui_bientot") {
-    score += 5;
-    factors.push({
-      label: "Projet d'agrandir bientôt",
-      delta: 5,
-      tone: "positive",
-    });
-  } else if (answers.noChildrenPlan === "peut_etre") {
-    score += 1;
-    factors.push({
-      label: "Plans familiaux en réflexion",
-      delta: 1,
-      tone: "neutral",
-    });
-  }
-
-  // Profil financier
-  switch (answers.financialProfile) {
-    case "salarie":
-    case "retraite":
-      score += 10;
+  // Prochaine propriété (« what's next ») : plus le projet d'après est
+  // concret, plus la vente est mûre.
+  switch (answers.nextProperty) {
+    case "oui":
+      score += 14;
       factors.push({
-        label: "Profil financier stable aux yeux des prêteurs",
-        delta: 10,
+        label: "Prochaine propriété déjà trouvée — projet concret",
+        delta: 14,
         tone: "positive",
       });
       break;
-    case "placements":
+    case "cherche":
+      score += 9;
+      factors.push({
+        label: "Recherche active de la prochaine propriété",
+        delta: 9,
+        tone: "positive",
+      });
+      break;
+    case "location":
       score += 8;
       factors.push({
-        label: "Revenus de placements — bonne flexibilité",
+        label: "Retour en location — aucun achat à coordonner",
         delta: 8,
         tone: "positive",
       });
       break;
-    case "autonome":
-    case "entrepreneur":
-      score += 4;
+    case "non":
+      score += 2;
       factors.push({
-        label: "Revenus indépendants — prévoir 2 ans d'historique pour les prêteurs",
-        delta: 4,
+        label: "Prochaine propriété à trouver",
+        delta: 2,
         tone: "neutral",
       });
       break;
-    case "transition":
-      score -= 12;
+    case "ne_sait_pas_ou":
+      score -= 5;
       factors.push({
-        label: "Période de transition — prudence avant de s'engager",
-        delta: -12,
+        label: "Secteur de la prochaine propriété à définir",
+        delta: -5,
         tone: "negative",
       });
       break;

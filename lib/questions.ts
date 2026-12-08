@@ -3,12 +3,9 @@ import type { Answers } from "./types";
 export type QuestionId =
   | "propertyType"
   | "sellingMotivation"
+  | "nextProperty"
   | "yearsOwned"
   | "estimatedValue"
-  | "hasChildren"
-  | "childrenStatus"
-  | "noChildrenPlan"
-  | "financialProfile"
   | "hasContract"
   | "region";
 
@@ -63,6 +60,20 @@ export const QUESTIONS: QuestionDef[] = [
     ],
   },
   {
+    id: "nextProperty",
+    kind: "choice",
+    title: "Avez-vous déjà trouvé votre prochaine propriété ?",
+    subtitle: "Pour savoir où vous en êtes dans votre projet.",
+    autoAdvance: true,
+    choices: [
+      { value: "oui", label: "Oui" },
+      { value: "non", label: "Non" },
+      { value: "cherche", label: "Je cherche" },
+      { value: "ne_sait_pas_ou", label: "Je ne sais pas où chercher" },
+      { value: "location", label: "Retour en location" },
+    ],
+  },
+  {
     id: "yearsOwned",
     kind: "number",
     title: "Depuis combien d'années êtes-vous propriétaire ?",
@@ -73,55 +84,6 @@ export const QUESTIONS: QuestionDef[] = [
     kind: "currency",
     title: "Combien pensez-vous qu'elle vaut aujourd'hui ?",
     subtitle: "Votre estimation à vous — pas besoin d'être exact.",
-  },
-  {
-    id: "hasChildren",
-    kind: "boolean",
-    title: "Avez-vous des enfants ?",
-    subtitle: "La dynamique familiale est un facteur clé.",
-    autoAdvance: true,
-  },
-  {
-    id: "childrenStatus",
-    kind: "choice",
-    title: "Où en sont-ils ?",
-    subtitle: "Choisissez ce qui vous ressemble le plus.",
-    autoAdvance: true,
-    showIf: (a) => a.hasChildren === true,
-    choices: [
-      { value: "partis", label: "Déjà partis du nid" },
-      { value: "partent_3_ans", label: "Ils partent d'ici 3 ans" },
-      { value: "encore_maison", label: "Encore à la maison" },
-      { value: "manque_espace", label: "On manque d'espace" },
-    ],
-  },
-  {
-    id: "noChildrenPlan",
-    kind: "choice",
-    title: "Pensez-vous en avoir bientôt et agrandir ?",
-    subtitle: "Pour mieux anticiper vos besoins d'espace.",
-    autoAdvance: true,
-    showIf: (a) => a.hasChildren === false,
-    choices: [
-      { value: "oui_bientot", label: "Oui, bientôt" },
-      { value: "peut_etre", label: "Peut-être" },
-      { value: "non", label: "Non" },
-    ],
-  },
-  {
-    id: "financialProfile",
-    kind: "choice",
-    title: "Quelle est votre situation financière ?",
-    subtitle: "Pour évaluer votre flexibilité face aux prêteurs.",
-    autoAdvance: true,
-    choices: [
-      { value: "salarie", label: "Emploi stable (salarié)" },
-      { value: "autonome", label: "Travailleur autonome" },
-      { value: "entrepreneur", label: "Entrepreneur" },
-      { value: "placements", label: "Revenus de placements" },
-      { value: "retraite", label: "Retraité" },
-      { value: "transition", label: "En transition" },
-    ],
   },
   {
     id: "hasContract",
@@ -146,12 +108,9 @@ export function isAnswered(q: QuestionDef, a: Answers): boolean {
   switch (q.id) {
     case "propertyType": return !!a.propertyType;
     case "sellingMotivation": return !!a.sellingMotivation;
+    case "nextProperty": return !!a.nextProperty;
     case "yearsOwned": return typeof a.yearsOwned === "number" && a.yearsOwned >= 0;
     case "estimatedValue": return typeof a.estimatedValue === "number" && a.estimatedValue > 0;
-    case "hasChildren": return typeof a.hasChildren === "boolean";
-    case "childrenStatus": return !!a.childrenStatus;
-    case "noChildrenPlan": return !!a.noChildrenPlan;
-    case "financialProfile": return !!a.financialProfile;
     case "hasContract":
       // "Non" = on peut continuer. "Oui" = bloqué SAUF si la personne
       // clique "Je veux changer" (wantsToSwitch = true).

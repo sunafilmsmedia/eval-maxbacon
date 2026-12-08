@@ -2,17 +2,13 @@ export type PropertyType = "maison" | "condo" | "plex" | "chalet";
 
 export type SellingMotivation = "upsize" | "downsize" | "relocation" | "no_sell";
 
-export type ChildrenStatus = "partis" | "partent_3_ans" | "encore_maison" | "manque_espace";
-
-export type NoChildrenPlan = "oui_bientot" | "peut_etre" | "non";
-
-export type FinancialProfile =
-  | "salarie"
-  | "autonome"
-  | "entrepreneur"
-  | "placements"
-  | "retraite"
-  | "transition";
+// « What's next » : où en est la personne pour sa prochaine propriété.
+export type NextProperty =
+  | "oui"
+  | "non"
+  | "cherche"
+  | "ne_sait_pas_ou"
+  | "location";
 
 export type Region = {
   id: string;
@@ -24,12 +20,9 @@ export type Region = {
 export interface Answers {
   propertyType?: PropertyType;
   sellingMotivation?: SellingMotivation;
+  nextProperty?: NextProperty;
   yearsOwned?: number;
   estimatedValue?: number;
-  hasChildren?: boolean;
-  childrenStatus?: ChildrenStatus;
-  noChildrenPlan?: NoChildrenPlan;
-  financialProfile?: FinancialProfile;
   // hasContract = true bloque le formulaire (la personne est déjà
   // sous contrat avec un autre courtier — légalement on ne peut pas
   // l'évaluer). wantsToSwitch = true permet de débloquer (l'utilisateur

@@ -28,7 +28,7 @@ export function buildFallbackReport(answers: Answers, scoring: ScoringResult): R
   const summaryByVerdict = {
     favorable: `Avec ${metrics.yearsOwned} année${metrics.yearsOwned > 1 ? "s" : ""} de possession et votre situation actuelle, tous les signaux pointent vers une vente avantageuse. C'est rare d'avoir un alignement aussi complet — autant en profiter pendant que la fenêtre est ouverte.`,
     moyen: `Vous avez accumulé une bonne équité et votre situation s'y prête bien. Quelques optimisations préalables pourraient maximiser votre retour, mais vous pouvez clairement avancer vers une mise en marché.`,
-    defavorable: `Quelques éléments freinent encore l'opportunité — équité, situation familiale ou financière. Mieux vaut consolider votre position avant de mettre en marché. Revenez nous voir dans 12 à 24 mois.`,
+    defavorable: `Quelques éléments freinent encore l'opportunité — équité encore jeune ou projet d'après à préciser. Mieux vaut consolider votre position avant de mettre en marché. Revenez nous voir dans 12 à 24 mois.`,
   };
 
   const marketInsightByVerdict = {

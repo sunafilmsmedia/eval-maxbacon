@@ -105,14 +105,11 @@ export async function POST(req: Request) {
     // Détails propriété
     propertyType: answers.propertyType ?? "",
     sellingMotivation: answers.sellingMotivation ?? "",
+    nextProperty: answers.nextProperty ?? "",
     yearsOwned: answers.yearsOwned ?? 0,
     estimatedValue: answers.estimatedValue ?? 0,
     region: regionName,
     regionId: answers.region ?? "",
-    financialProfile: answers.financialProfile ?? "",
-    hasChildren: answers.hasChildren ?? false,
-    childrenStatus: answers.childrenStatus ?? "",
-    noChildrenPlan: answers.noChildrenPlan ?? "",
     // Signal critique : la personne est déjà sous contrat MAIS veut changer
     // (lead de "poaching" — info précieuse pour le courtier)
     hasContract: answers.hasContract ?? false,

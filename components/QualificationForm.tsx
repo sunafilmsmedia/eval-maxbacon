@@ -27,19 +27,15 @@ const AUTO_ADVANCE_MS = 220;
 const STEP_NAMES: Record<string, string> = {
   propertyType: "type_propriete",
   sellingMotivation: "motivation_vente",
+  nextProperty: "prochaine_propriete",
   yearsOwned: "annees_possession",
   estimatedValue: "valeur_estimee",
-  hasChildren: "enfants",
-  childrenStatus: "statut_enfants",
-  noChildrenPlan: "plan_enfants",
-  financialProfile: "profil_financier",
   hasContract: "courtier_existant",
   region: "secteur",
 };
 // Champs dont la valeur est un choix prédéfini → sûr à transmettre comme "value".
 const CHOICE_FIELDS = new Set([
-  "propertyType", "sellingMotivation", "hasChildren", "childrenStatus",
-  "noChildrenPlan", "financialProfile", "hasContract",
+  "propertyType", "sellingMotivation", "nextProperty", "hasContract",
 ]);
 
 // Émet l'événement d'étape à partir de la réponse fournie (jamais de PII).
@@ -98,10 +94,6 @@ export default function QualificationForm({ onComplete, onNoSell, onExit }: Prop
       let nextAnswers: Answers = answers;
       setAnswers((prev) => {
         const next = { ...prev, ...partial };
-        if ("hasChildren" in partial) {
-          if (partial.hasChildren === true) delete next.noChildrenPlan;
-          if (partial.hasChildren === false) delete next.childrenStatus;
-        }
         // Réinitialiser wantsToSwitch si on change la réponse à hasContract
         if ("hasContract" in partial && partial.hasContract !== true) {
           delete next.wantsToSwitch;
@@ -297,6 +289,14 @@ function QuestionRenderer({
           onChange={(v) => onUpdate({ sellingMotivation: v as Answers["sellingMotivation"] }, autoAdvance)}
         />
       );
+    case "nextProperty":
+      return (
+        <ChoiceQuestion
+          choices={choices!}
+          value={answers.nextProperty}
+          onChange={(v) => onUpdate({ nextProperty: v as Answers["nextProperty"] }, autoAdvance)}
+        />
+      );
     case "yearsOwned":
       return (
         <NumberQuestion
@@ -314,37 +314,6 @@ function QuestionRenderer({
           onChange={(v) => onUpdate({ estimatedValue: v }, false)}
           placeholder="450 000"
           helper="Aucun jugement — c'est juste pour calibrer l'analyse."
-        />
-      );
-    case "hasChildren":
-      return (
-        <BooleanQuestion
-          value={answers.hasChildren}
-          onChange={(v) => onUpdate({ hasChildren: v }, autoAdvance)}
-        />
-      );
-    case "childrenStatus":
-      return (
-        <ChoiceQuestion
-          choices={choices!}
-          value={answers.childrenStatus}
-          onChange={(v) => onUpdate({ childrenStatus: v as Answers["childrenStatus"] }, autoAdvance)}
-        />
-      );
-    case "noChildrenPlan":
-      return (
-        <ChoiceQuestion
-          choices={choices!}
-          value={answers.noChildrenPlan}
-          onChange={(v) => onUpdate({ noChildrenPlan: v as Answers["noChildrenPlan"] }, autoAdvance)}
-        />
-      );
-    case "financialProfile":
-      return (
-        <ChoiceQuestion
-          choices={choices!}
-          value={answers.financialProfile}
-          onChange={(v) => onUpdate({ financialProfile: v as Answers["financialProfile"] }, autoAdvance)}
         />
       );
     case "hasContract":
