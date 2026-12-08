@@ -3,9 +3,9 @@ import { formatCurrency } from "./format";
 import { BRAND, brokersInlineNames } from "./brand";
 
 const VERDICT_HEADLINE = {
-  favorable: "C'est le moment idéal !",
-  moyen: "Vous êtes prêt(e) à vendre !",
-  defavorable: "Vous n'êtes pas prêt(e) encore.",
+  favorable: "C'est un bon moment pour vendre !",
+  moyen: "Vous y êtes presque.",
+  defavorable: "Ce n'est pas encore le bon moment.",
 } as const;
 
 const PROPERTY_LABEL: Record<string, string> = {
@@ -26,8 +26,8 @@ export function buildFallbackReport(answers: Answers, scoring: ScoringResult): R
   const { score, verdict, metrics } = scoring;
 
   const summaryByVerdict = {
-    favorable: `Avec ${metrics.yearsOwned} année${metrics.yearsOwned > 1 ? "s" : ""} de possession et votre situation actuelle, tous les signaux pointent vers une vente avantageuse. C'est rare d'avoir un alignement aussi complet — autant en profiter pendant que la fenêtre est ouverte.`,
-    moyen: `Vous avez accumulé une bonne équité et votre situation s'y prête bien. Quelques optimisations préalables pourraient maximiser votre retour, mais vous pouvez clairement avancer vers une mise en marché.`,
+    favorable: `Avec ${metrics.yearsOwned} année${metrics.yearsOwned > 1 ? "s" : ""} de possession et votre situation actuelle, les conditions sont réunies pour une vente avantageuse. Votre score dépasse le seuil de 65 : c'est un bon moment pour passer à l'action.`,
+    moyen: `Votre projet avance bien, mais votre score reste sous le seuil de 65 : vendre maintenant comporte encore une part de risque. Quelques points sont à valider avec votre courtier avant de mettre en marché.`,
     defavorable: `Quelques éléments freinent encore l'opportunité — équité encore jeune ou projet d'après à préciser. Mieux vaut consolider votre position avant de mettre en marché. Revenez nous voir dans 12 à 24 mois.`,
   };
 
@@ -44,10 +44,10 @@ export function buildFallbackReport(answers: Answers, scoring: ScoringResult): R
       value: `${score}/100`,
       detail:
         verdict === "favorable"
-          ? "Conditions globalement réunies."
+          ? "65 et plus : bon moment pour vendre."
           : verdict === "moyen"
-          ? "À optimiser avant de mettre en marché."
-          : "Mieux vaut attendre.",
+          ? "Sous 65 : à valider avec votre courtier."
+          : "Sous 65 : mieux vaut attendre.",
     },
     {
       label: "Années de possession",

@@ -7,9 +7,9 @@ function clamp(n: number, min: number, max: number) {
 }
 
 // Seuil affiché au client sur la page de résultat (voir SCORE_THRESHOLD) :
-//  >= 65  → favorable      "C'est le moment idéal !"
-//  50-64  → moyen          "Tu es prêt à vendre !"
-//  < 50   → defavorable    "Tu n'es pas prêt encore..."
+//  >= 65  → favorable      "C'est un bon moment pour vendre !"
+//  50-64  → moyen          "Vous y êtes presque." (à valider avec le courtier)
+//  < 50   → defavorable    "Ce n'est pas encore le bon moment."
 export const SCORE_THRESHOLD = 65;
 
 function verdictFor(score: number): Verdict {

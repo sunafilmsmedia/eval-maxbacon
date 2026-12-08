@@ -19,19 +19,19 @@ interface Props {
 
 const VERDICT_BADGE: Record<Verdict, { label: string; color: string; bg: string; ring: string }> = {
   favorable: {
-    label: "Moment idéal",
+    label: "Bon moment pour vendre",
     color: "text-emerald-600",
     bg: "bg-emerald-500/10",
     ring: "ring-emerald-500/30",
   },
   moyen: {
-    label: "Prêt à vendre",
+    label: "À valider avant de vendre",
     color: "text-amber-600",
     bg: "bg-amber-500/10",
     ring: "ring-amber-500/30",
   },
   defavorable: {
-    label: "Pas encore prêt",
+    label: "Trop tôt pour vendre",
     color: "text-rose-600",
     bg: "bg-rose-500/10",
     ring: "ring-rose-500/30",
@@ -39,9 +39,9 @@ const VERDICT_BADGE: Record<Verdict, { label: string; color: string; bg: string;
 };
 
 const VERDICT_HEADLINE: Record<Verdict, string> = {
-  favorable: "C'est le moment idéal !",
-  moyen: "Vous êtes prêt(e) à vendre !",
-  defavorable: "Vous n'êtes pas prêt(e) encore.",
+  favorable: "C'est un bon moment pour vendre !",
+  moyen: "Vous y êtes presque.",
+  defavorable: "Ce n'est pas encore le bon moment.",
 };
 
 type SubmissionState =
@@ -141,7 +141,9 @@ export default function ResultsScreen({ analyze, answers, revealChoice, onRestar
       {/* Score card */}
       <ScoreCard score={scoring.score} verdict={scoring.verdict} />
 
-      {/* Mention discrète sous la note */}
+      {/* Mention discrète sous la note — pas pour un verdict défavorable :
+          dans ce cas aucun courtier n'appelle (promesse du formulaire). */}
+      {scoring.verdict !== "defavorable" && (
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -150,6 +152,7 @@ export default function ResultsScreen({ analyze, answers, revealChoice, onRestar
       >
         Un courtier vous appellera pour confirmer les résultats.
       </motion.p>
+      )}
 
       {/* Étape de capture (ou confirmation) — juste sous la note */}
       {submission.kind === "pending" ? (
@@ -426,10 +429,10 @@ function ScoreCard({ score, verdict }: { score: number; verdict: Verdict }) {
 
         <p className="mt-4 text-sm text-white/70">
           {verdict === "favorable"
-            ? "Les conditions sont parfaitement alignées."
+            ? "Les conditions sont réunies pour vendre."
             : verdict === "moyen"
-            ? "Vous pouvez avancer, quelques optimisations restent possibles."
-            : "Le moment actuel suggère la patience."}
+            ? "Quelques points restent à valider avant de mettre en vente."
+            : "Vendre maintenant serait risqué — mieux vaut patienter."}
         </p>
 
         {/* Comment lire le score */}

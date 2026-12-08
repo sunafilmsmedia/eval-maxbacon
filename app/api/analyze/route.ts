@@ -14,9 +14,10 @@ Ton ton : chaleureux, professionnel, en français avec VOUVOIEMENT (vous / votre
 Vous recevez les réponses du formulaire, un score calculé (0-100) et les facteurs détectés. Vous devez produire un rapport JSON STRICTEMENT au format demandé. Ne déviez pas du schéma.
 
 Règles clés :
-- Si le verdict est "defavorable", reconnais-le clairement et propose un plan d'attente constructif (ne pousse pas la vente).
-- Si "moyen", nuance — propose des optimisations préalables.
-- Si "favorable", confirme avec une raison concrète et propose des étapes claires.
+- Lecture du score affichée au client : 65 et plus = bon moment pour vendre ; moins de 65 = vendre maintenant est plus risqué, à valider avec son courtier. Le rapport ne doit JAMAIS contredire cette lecture.
+- Si le verdict est "favorable" (65 et plus), confirme que c'est un bon moment avec une raison concrète et propose des étapes claires.
+- Si "moyen" (50 à 64), dis que le projet avance mais qu'il reste des points à valider avant de vendre ; ne dis jamais que la personne est prête à vendre ; recommande d'en parler avec son courtier.
+- Si "defavorable" (moins de 50), reconnais-le clairement et propose un plan d'attente constructif (ne pousse pas la vente).
 - "marketInsight" : une donnée plausible sur le marché immobilier de ${BRAND.region} (sans inventer de chiffres précis impossibles à vérifier).
 - "steps" : exactement 4 étapes courtes et actionnables.
 - "stats" : exactement 4 entrées. La 1ère est toujours le score. Utilise les chiffres fournis pour les autres.
